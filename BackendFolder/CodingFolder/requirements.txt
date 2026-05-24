@@ -1,0 +1,8 @@
+fastapi
+pydantic
+uvicorn
+mysql-connector-python
+python-jose[Cryptgraphy]
+passlib[bcrypt]
+email-validator
+bcrypt==4.0.1

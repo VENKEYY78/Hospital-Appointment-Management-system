@@ -1,0 +1,234 @@
+.hospital-page-users-login-main-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f4f8;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.login-page-main-heading {
+    font-size: 2.5rem;
+    color: #1a202c;
+    margin-bottom: 48px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.users-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.Admin-login-card-container,
+.doctor-login-card-container,
+.Patient-login-card-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.Admin-login-card-container:hover,
+.doctor-login-card-container:hover,
+.Patient-login-card-container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+}
+
+.user-role-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 16px 0;
+}
+
+.user-role-description {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+    flex-grow: 1;
+}
+
+.login-button {
+    background-color: #3182ce;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.login-button:hover {
+    background-color: #2b6cb0;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 900px) {
+    .users-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 400px;
+    }
+    
+    .login-page-main-heading {
+        font-size: 2rem;
+        margin-bottom: 32px;
+    }
+}
+
+
+
+
+
+
+
+
+/*
+.hospital-login-page-main-bg-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.hospital-login-page-main-bg-container h1 {
+    font-size: 24px;
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.login-page-user-login-form {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.login-user-name-container,
+.user-mail-container,
+.user-role-container,
+.user-password-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.login-user-name,
+.label-mail,
+.user-role-laber,
+.password-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.input-user-name,
+.email-id-input,
+.select-role,
+.password-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input-user-name:focus,
+.email-id-input:focus,
+.select-role:focus,
+.password-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.input-user-name::placeholder,
+.email-id-input::placeholder,
+.password-input::placeholder {
+    color: #94a3b8;
+}
+
+.select-role {
+    cursor: pointer;
+    height: 42px;
+}
+
+.user-role-option {
+    padding: 10px;
+}
+
+.login-page-login-button-ccontainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.login-failed-msg {
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0ea5e9;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.login-button:hover {
+    background-color: #0284c7;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+*/
