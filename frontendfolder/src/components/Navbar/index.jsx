@@ -1,5 +1,8 @@
 import { jwtDecode } from 'jwt-decode';
 
+import { IoHome } from "react-icons/io5";
+
+
 import { useNavigate } from 'react-router-dom';
 
 import { FaHospital } from "react-icons/fa"; 
@@ -15,7 +18,7 @@ const Navbar = () => {
 
     const LogoutUser = () => {
         localStorage.removeItem("token")
-        navigate("/login_user")
+        navigate("/welcome_to_apollo_hospital")
     }
   
     
@@ -25,9 +28,12 @@ const Navbar = () => {
     return (
         <>
             <div className="navbar-main-bg-container">
+                <div className='home-logo-container'>
+                    <button className='home-button-logo' type='button' onClick={() => navigate("/home_page")}> <IoHome className='home-logo' /></button>
                 <div className="hospital-logo-and-name-container">
                     <FaHospital className="hospital-logo" />
                     <h1 className='hospital-name'>Apollo Hospital</h1>
+                </div>
                 </div>
                 
                 <div className="user-container">
@@ -38,6 +44,11 @@ const Navbar = () => {
                     <div className='view-appointments-container'>
                         <button className='view-appointments-button' type='button' onClick={() => navigate("/home_page/patient/appointments") }>View Appointments</button>
                     </div>
+                )}
+                {Decode.userRole === "Admin" && (
+                     <div className='view-appointments-container'>
+                     <button className='view-appointments-button' type='button' onClick={() => navigate("/home_page/admin/addDoctors") } >Add Doctors</button>
+                 </div>
                 )}
                 <div className='logout-button-container'>
                     <button className='logout-button' type='button' onClick={LogoutUser}>Logout</button>

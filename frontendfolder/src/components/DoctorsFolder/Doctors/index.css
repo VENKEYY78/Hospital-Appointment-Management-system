@@ -1,10 +1,12 @@
 .patient-page-main-bg-container {
     min-height: calc(100vh - 70px);
-    padding: 24px;
+    padding: 32px 24px;
     background-color: #f8f9fa;
     display: flex;
     justify-content: center;
     box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+    width: 100%;
 }
 
 .doctors-cards-list-container {
@@ -12,8 +14,8 @@
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
     width: 100%;
     max-width: 1200px;
     align-content: start;
@@ -30,6 +32,7 @@
     text-align: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
 }
 
 .each-doctor-card:hover {
@@ -38,24 +41,32 @@
 }
 
 .doctor-icon {
-    font-size: 3rem;
+    font-size: 3.5rem;
     color: #3182ce;
     margin-bottom: 16px;
 }
 
 .doctor-name {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     color: #1a202c;
-    margin: 0 0 4px 0;
+    margin: 0 0 6px 0;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.doctor-name strong {
+    color: #3182ce;
+    font-weight: 700;
 }
 
 .doctor-type {
     font-size: 0.95rem;
     font-weight: 400;
-    color: #71967e;
-    margin: 0;
-
+    color: #718096;
+    margin: 0 0 20px 0;
+    width: 100%;
+    word-wrap: break-word;
 }
 
 .get-appointment-button {
@@ -67,9 +78,10 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    margin-top: 16px;
+    margin-top: auto;
     width: 100%;
     transition: background-color 0.2s ease, transform 0.1s ease;
+    box-sizing: border-box;
 }
 
 .get-appointment-button:hover {
@@ -80,38 +92,9 @@
     transform: scale(0.98);
 }
 
-.booked-button {
-    background-color: green;
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 600;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 16px;
-    width: 100%;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.popup-container{
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100vh;
-
-    background-color: rgba(0,0,0,0.5);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.popup-card{
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    width: 400px;
+@media (max-width: 640px) {
+    .doctors-cards-list-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 }

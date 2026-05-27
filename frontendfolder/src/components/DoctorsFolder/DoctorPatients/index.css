@@ -1,0 +1,126 @@
+.doctor-patients-main-bg-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #333333;
+}
+
+.doctor-patients-heading {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+}
+
+.loading-text,
+.error-msg,
+.no-patients-text {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 40px;
+    font-weight: 500;
+}
+
+.loading-text {
+    color: #0070f3;
+}
+
+.error-msg {
+    color: #d32f2f;
+}
+
+.no-patients-text {
+    color: #666666;
+}
+
+.patients-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.patient-item {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    align-items: center;
+    gap: 16px;
+    transition: background-color 0.2s ease;
+}
+
+.patient-item:hover {
+    background-color: #f8fafc;
+}
+
+.patient-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.patient-detail {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    font-weight: 500;
+}
+
+.status-select {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    color: #ffffff;
+    border: none;
+}
+
+.status-select option {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.status-select.pending {
+    background-color: #ff9800;
+}
+
+.status-select.confirmed {
+    background-color: #03f12b;
+}
+
+.status-select.completed {
+    background-color: #0070f3;
+}
+
+.status-select.cancelled {
+    background-color: #d32f2f;
+}
+
+.status-select:focus {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    .patient-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .status-select {
+        max-width: 200px;
+    }
+}

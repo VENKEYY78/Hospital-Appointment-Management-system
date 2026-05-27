@@ -1,180 +1,214 @@
-import { useState, useEffect } from "react"
+import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
 
-import api from "../services/api"
+import api from "../services/api";
 
-import { useLocation } from "react-router-dom"
-
-import "./index.css"
+import "./index.css";
 
 const BookAppointment = () => {
+    const { doctorId } = useParams();
 
-    const location = useLocation()
+    const [appointmentDate, setAppointmentDate] = useState("");
+    const [slots, setSlots] = useState([]);
+    const [selectedSlot, setSelectedSlot] = useState("");
+    const [confirmationErrMsg, setConfirmationErrMsg] = useState("");
+    const [confirmationSuccMsg, setConfirmationSuccMsg] = useState("");
 
-    const doctor = location.state
+    const today = new Date();
 
-    const token = localStorage.getItem("token")
+    const todayDate = `${today.getFullYear()}-${String(
+        today.getMonth() + 1
+    ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-    const [slots, setSlots] = useState([])
+    const selectedDate = appointmentDate
+        ? new Date(appointmentDate)
+        : null;
 
-    const [selectedSlot, setSelectedSlot] = useState("")
-
-    const [appointmentDate, setAppointmentDate] = useState("")
-
+    const isToday =
+        selectedDate &&
+        today.toDateString() === selectedDate.toDateString();
 
     useEffect(() => {
-
-        generateSlots()
-
-    }, [])
-
+        generateSlots();
+    }, []);
 
     const generateSlots = () => {
+        const startHour = 9;
+        const endHour = 18;
 
-        const startHour = 9
-
-        const endHour = 21
-
-        const generatedSlots = []
+        const generatedSlots = [];
 
         for (let hour = startHour; hour < endHour; hour++) {
+            generatedSlots.push(
+                `${String(hour).padStart(2, "0")}:00:00`
+            );
 
-            generatedSlots.push(`${hour}:00`)
-
-            generatedSlots.push(`${hour}:30`)
+            generatedSlots.push(
+                `${String(hour).padStart(2, "0")}:30:00`
+            );
         }
 
-        setSlots(generatedSlots)
-    }
+        setSlots(generatedSlots);
+    };
 
+    const onClickSelectSlot = (eachSlot) => {
+        setSelectedSlot(eachSlot);
+    };
 
-    const onClickSelectSlot = (slot) => {
+    const OnSubmitBookAppointment = async (e) => {
+        e.preventDefault();
 
-        setSelectedSlot(slot)
-    }
-
-
-    const onClickConfirmAppointment = async () => {
+        setConfirmationErrMsg("");
+        setConfirmationSuccMsg("");
 
         if (!appointmentDate || !selectedSlot) {
+            setConfirmationErrMsg(
+                "Please select both date and time slot."
+            );
 
-            alert("Please Select Date And Slot")
-
-            return
+            return;
         }
+
+        const slotDetails = {
+            doctor_id: Number(doctorId),
+            appointment_date: appointmentDate,
+            appointment_time: selectedSlot,
+        };
 
         try {
+            await api.post(
+                "/book_appointment/",
+                slotDetails
+            );
 
-            const appointmentData = {
+            setAppointmentDate("");
+            setSelectedSlot("");
 
-                doctor_id: doctor.id,
+            setConfirmationSuccMsg(
+                "Appointment booked successfully!"
+            );
+        } catch (error) {
+            console.log(error.response?.data);
 
-                appointment_date: appointmentDate,
+            const errorMsg =
+                error.response?.data?.detail?.[0]?.msg ||
+                error.response?.data?.detail ||
+                "Failed to book appointment. Please try again.";
 
-                appointment_time: selectedSlot
-            }
-
-            const response = await api.post(
-
-                "/bookappointment/",
-
-                appointmentData,
-
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            )
-
-            alert(response.data.message)
-
+            setConfirmationErrMsg(errorMsg);
         }
-
-        catch (error) {
-
-            alert(error.response.data.detail)
-        }
-    }
-
+    };
 
     return (
-
-        <div className="book-appointment-main-container">
-
+        <div className="book-appointment-main-bg-container">
             <h1 className="book-appointment-heading">
-
-                {doctor.doctorName}
-
+                Book Appointment
             </h1>
 
+            <p className="book-appointment-subheading">
+                Thank you for choosing our service.
+                Please select a date and time slot
+                to book your appointment.
+            </p>
 
-            <div className="date-container">
+            <form
+                className="book-appointment-form"
+                onSubmit={OnSubmitBookAppointment}
+            >
+                <div className="date-container">
+                    <label
+                        className="date-label"
+                        htmlFor="appointment-date"
+                    >
+                        Select Date
+                    </label>
 
-                <label className="date-label">
-                    Select Date
-                </label>
-
-                <input
-                    type="date"
-                    className="date-input"
-                    value={appointmentDate}
-                    onChange={(e) =>
-                        setAppointmentDate(e.target.value)
-                    }
-                />
-
-            </div>
-
-
-            <div className="slots-main-container">
-
-                <h1 className="slots-heading">
-                    Available Slots
-                </h1>
-
-                <div className="slots-container">
-
-                    {
-                        slots.map(eachSlot => (
-
-                            <button
-
-                                key={eachSlot}
-
-                                className={
-                                    selectedSlot === eachSlot
-                                        ? "selected-slot-button"
-                                        : "slot-button"
-                                }
-
-                                type="button"
-
-                                onClick={() =>
-                                    onClickSelectSlot(eachSlot)
-                                }
-                            >
-
-                                {eachSlot}
-
-                            </button>
-                        ))
-                    }
-
+                    <input
+                        type="date"
+                        min={todayDate}
+                        className="date-input"
+                        id="appointment-date"
+                        value={appointmentDate}
+                        onChange={(e) =>
+                            setAppointmentDate(
+                                e.target.value
+                            )
+                        }
+                    />
                 </div>
 
-            </div>
+                <div className="slots-main-container">
+                    <h1 className="slots-heading">
+                        Available Slots
+                    </h1>
 
+                    <div className="slots-container">
+                        {slots.map((eachSlot) => {
+                            const [hour, minute] =
+                                eachSlot.split(":");
 
-            <button
-                className="confirm-appointment-button"
-                type="button"
-                onClick={onClickConfirmAppointment}
-            >
-                Confirm Appointment
-            </button>
+                            const slotTime =
+                                new Date();
 
+                            slotTime.setHours(
+                                Number(hour)
+                            );
+
+                            slotTime.setMinutes(
+                                Number(minute)
+                            );
+
+                            slotTime.setSeconds(0);
+
+                            const isPastSlot =
+                                isToday &&
+                                slotTime < today;
+
+                            return (
+                                <button
+                                    key={eachSlot}
+                                    type="button"
+                                    disabled={isPastSlot}
+                                    className={
+                                        isPastSlot
+                                            ? "disabled-slot-button"
+                                            : selectedSlot ===
+                                              eachSlot
+                                            ? "selected-slot-button"
+                                            : "slot-button"
+                                    }
+                                    onClick={() =>
+                                        onClickSelectSlot(
+                                            eachSlot
+                                        )
+                                    }
+                                >
+                                    {eachSlot}
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <div className="confirm-button-container">
+                    <p className="confirmation-error-message">
+                        {confirmationErrMsg}
+                    </p>
+
+                    <p className="confirmation-success-message">
+                        {confirmationSuccMsg}
+                    </p>
+
+                    <button
+                        className="confirm-appointment-button"
+                        type="submit"
+                    >
+                        Confirm Appointment
+                    </button>
+                </div>
+            </form>
         </div>
-    )
-}
+    );
+};
 
-export default BookAppointment
+export default BookAppointment;

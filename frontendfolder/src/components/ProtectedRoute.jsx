@@ -6,7 +6,7 @@ const ProtectedRoute = ({ children }) => {
     const token = localStorage.getItem("token")
     
     if (!token) {
-        return <Navigate to="/login_user" />
+        return <Navigate to="/welcome_to_apollo_hospital" />
     }
     try {
         const decode = jwtDecode(token)
@@ -16,13 +16,14 @@ const ProtectedRoute = ({ children }) => {
         if (decode.exp < currentTime) {
             localStorage.removeItem("token")
 
-            return <Navigate to="/login_user" />
+            return <Navigate to="/welcome_to_apollo_hospital" />
         }
         return children
+        
     } catch (error) {
         localStorage.removeItem("token")
 
-        return <Navigate to="/login_user" />
+        return <Navigate to="/welcome_to_apollo_hospital" />
     }
 }
 

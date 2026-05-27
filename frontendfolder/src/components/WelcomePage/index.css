@@ -1,0 +1,99 @@
+.hospital-page-users-login-main-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f4f8;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.login-page-main-heading {
+    font-size: 2.5rem;
+    color: #1a202c;
+    margin-bottom: 48px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.users-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.Admin-login-card-container,
+.doctor-login-card-container,
+.Patient-login-card-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.Admin-login-card-container:hover,
+.doctor-login-card-container:hover,
+.Patient-login-card-container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+}
+
+.user-role-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 16px 0;
+}
+
+.user-role-description {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+    flex-grow: 1;
+}
+
+.login-button {
+    background-color: #3182ce;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.login-button:hover {
+    background-color: #2b6cb0;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 900px) {
+    .users-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 400px;
+    }
+    
+    .login-page-main-heading {
+        font-size: 2rem;
+        margin-bottom: 32px;
+    }
+}

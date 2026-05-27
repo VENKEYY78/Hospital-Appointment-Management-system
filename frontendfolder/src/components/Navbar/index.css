@@ -1,11 +1,41 @@
 .navbar-main-bg-container {
     display: flex;
     justify-content: space-between;
-    padding: 16px 32px;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+    padding: 0 24px;
     background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    font-family: sans-serif;
-    border-bottom: 1px solid #cbd5e1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.home-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.home-button-logo {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.home-button-logo:hover {
+    background-color: #f1f5f9;
+}
+
+.home-logo {
+    font-size: 1.5rem;
+    color: #4a5568;
 }
 
 .hospital-logo-and-name-container {
@@ -15,55 +45,46 @@
 }
 
 .hospital-logo {
-    font-size: 48px;
-    color: #ef4444;
-    flex-shrink: 0;
+    font-size: 2rem;
+    color: #e53e3e;
 }
 
 .hospital-name {
-    font-size: 20px;
-    color: #0f172a;
+    font-size: 1.25rem;
     font-weight: 700;
+    color: #2d3748;
     margin: 0;
 }
 
 .user-container {
     display: flex;
-    flex-direction: column-reverse;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 24px;
 }
 
 .user-role {
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background-color: #f0fdf4;
-    color: #166534;
-    padding: 4px 10px;
-    border-radius: 0px;
-    border: 1px solid #bbf7d0;
+    letter-spacing: 0.05em;
+    color: #718096;
     margin: 0;
-}
-
-.user-role:hover{
-    background-color: black;
-    color: #ffffff;
+    font-weight: 700;
 }
 
 .user-name {
-    font-size: 25px;
-    color: #334155;
-    font-weight: 500;
+    font-size: 1rem;
+    color: #1a202c;
     margin: 0;
+    font-weight: 500;
 }
 
 .view-appointments-container {
     display: flex;
     align-items: center;
-    justify-content: center;
+    margin-right: 16px;
 }
 
 .view-appointments-button {
@@ -76,6 +97,7 @@
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    white-space: nowrap;
 }
 
 .view-appointments-button:hover {
@@ -85,24 +107,22 @@
 .logout-button-container {
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
 .logout-button {
-    padding: 8px 16px;
-    background-color: #ef4444;
-    color: #ffffff;
-    font-size: 14px;
+    background-color: transparent;
+    color: #e53e3e;
+    font-size: 0.9rem;
     font-weight: 600;
-    border: none;
+    padding: 8px 16px;
+    border: 1.5px solid #e53e3e;
     border-radius: 6px;
     cursor: pointer;
-    font-family: sans-serif;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .logout-button:hover {
-    background-color: #dc2626;
+    background-color: #e53e3e;
+    color: #ffffff;
 }
-
-

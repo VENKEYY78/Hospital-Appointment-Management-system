@@ -1,0 +1,168 @@
+.patient-register-page-main-bg-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f4f8;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+    width: 100%;
+}
+
+.patient-register-page-title {
+    font-size: 2.25rem;
+    color: #1a202c;
+    margin: 0 0 8px 0;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.patient-register-page-description {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0 0 32px 0;
+    text-align: center;
+}
+
+.patient-register-form-container {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 36px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.patient-name-container,
+.patient-age-container,
+.patient-gender-container,
+.patient-email-container,
+.patient-phone-number-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.patient-register-form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.patient-register-form-name-input,
+.patient-register-form-age-input,
+.patient-register-form-gender-input,
+.patient-register-form-email-input,
+.patient-register-form-phone-number-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    color: #1a202c;
+    background-color: #ffffff;
+}
+
+.patient-register-form-name-input:focus,
+.patient-register-form-age-input:focus,
+.patient-register-form-gender-input:focus,
+.patient-register-form-email-input:focus,
+.patient-register-form-phone-number-input:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+.patient-register-form-age-input::-webkit-outer-spin-button,
+.patient-register-form-age-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.patient-register-form-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.patient-register-success-message {
+    font-size: 0.85rem;
+    color: #38a169;
+    margin: 0;
+    min-height: 18px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.patient-register-error-message {
+    font-size: 0.85rem;
+    color: #e53e3e;
+    margin: 0;
+    min-height: 18px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.patient-register-form-button {
+    background-color: #3182ce;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.patient-register-form-button:hover {
+    background-color: #2b6cb0;
+}
+
+.patient-register-form-button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+    .patient-register-form-container {
+        padding: 24px;
+    }
+    
+    .patient-register-page-title {
+        font-size: 1.75rem;
+    }
+}
+
+.patient-register-form-instruction {
+    font-size: 0.9rem;
+    color: #4a5568;
+    text-align: center;
+    margin: 16px 0 0 0;
+    width: 100%;
+}
+
+.patient-register-form-instruction a {
+    color: #3182ce;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+.patient-register-form-instruction a:hover {
+    color: #2b6cb0;
+    text-decoration: underline;
+}
