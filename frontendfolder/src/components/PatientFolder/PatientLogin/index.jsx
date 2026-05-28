@@ -85,7 +85,10 @@ const PatientLogin = () => {
                     <button type="submit" className="patient-login-form-submit-button">
                         Login
                     </button>
-                    <p>
+                    <button type="button" className="patient-login-form-register-button" onClick={() => navigate("/patient_register_page")}>
+                        Register
+                    </button>
+                    <p className="login_page_login_paragraph">
                     Go to<a href="/hospital_welcome"> Hospital Welcome Page</a>
                     </p>
                 </form>

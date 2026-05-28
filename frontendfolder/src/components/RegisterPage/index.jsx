@@ -63,6 +63,9 @@ const RegisterPage = () => {
         <>
             <div className="hospital-register-page-main-bg-containerr">
                 <h1 className="hospital-greet-welcome-heading">Welcome To Appolo Hospital Plese Register</h1>
+                <p>
+                    Go to<a href="/hospital_welcome"> Hospital Welcome Page</a>
+                    </p>
                 <form className="register-page-form-container" onSubmit={SubmitUserDetails}>
                     <div className="user-name-container">
                         <label className="user-name-label" htmlFor="username">Admin Name</label>

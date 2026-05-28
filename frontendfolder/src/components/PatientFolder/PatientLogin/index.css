@@ -80,6 +80,7 @@
     text-align: center;
 }
 
+.patient-login-form-register-button,
 .patient-login-form-submit-button {
     background-color: #3182ce;
     color: #ffffff;
@@ -110,4 +111,11 @@
     .patient-login-page-title {
         font-size: 1.75rem;
     }
+}
+
+.login_page_login_paragraph{
+    text-align: center;
+    font-size: 0.9rem;
+    color: #4a5568;
+    margin-top: 16px;
 }

@@ -20,7 +20,7 @@ const PatientRegisterPage = () => {
         e.preventDefault();
         setErrorMessage("");
         setRegistrationStatus("");
-        if ((patientName==="" || patientAge === "" || patientGender === "" || patientMailId === "" || patientPhoneNumber === "")) {
+        if ((patientName==="" || patientAge === "" || patientGender === "" || patientMailId === "" || patientPhoneNumber === ""   )) {
             setErrorMessage("Please fill in all the fields.");
             return;
         }

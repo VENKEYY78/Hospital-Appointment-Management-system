@@ -29,7 +29,7 @@ const WelcomePage = () => {
                     <div className='Patient-login-card-container'>
                         <h1 className='user-role-heading'>Patient Login</h1>
                         <p className='user-role-description'>Browse specialized medical experts, manage your calendar, and instantly book consultations.</p>
-                        <button className='login-button' type='button' onClick={() => navigate("/patient_register_page")}>Click To Login</button>
+                        <button className='login-button' type='button' onClick={() => navigate("/patient_login")}>Click To Login</button>
                     </div>
                 </div>
             </div>

@@ -71,10 +71,8 @@ const DoctorLoginPage = () => {
                     </div>
                     <div className="doctor-login-button-container">
                         <p className="adding-doctor-error-msg">{doctorLoginErrorMsg}</p>
-                        <button className="doctor-login-button" type="submit">Login Doctor</button>
-                        <p>
-                    Go to<a href="/hospital_welcome"> Hospital Welcome Page</a>
-                    </p>
+                        <button className="doctor-login-button" type="submit">Login Doctor</button>                       
+                        <h3 className="navigate-to-login-page">  Go to<a href="/hospital_welcome"> Hospital Welcome Page</a></h3>
                     </div>
                 </form>
             </div>
